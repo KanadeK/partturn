@@ -19,13 +19,13 @@ optionally write a planned MusicXML copy. Each phase ends in a runnable state.
 
 ### Phase 1: Contract and parser
 
-- [ ] Task 1: Add package metadata, domain contracts, and parser-first tests.
-- [ ] Task 2: Parse parts, inherited timing, tempo, activity, and current breaks.
+- [x] Task 1: Add package metadata, domain contracts, and parser-first tests.
+- [x] Task 2: Parse parts, inherited timing, tempo, activity, and current breaks.
 
 ### Checkpoint: Parsed evidence
 
-- [ ] Focused parser tests pass.
-- [ ] Example part yields deterministic measure durations and silent states.
+- [x] Focused parser tests pass.
+- [x] Example part yields deterministic measure durations and silent states.
 
 ### Phase 2: Planning engine
 

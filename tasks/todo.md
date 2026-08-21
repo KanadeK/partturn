@@ -4,9 +4,9 @@
 
 **Acceptance criteria:**
 
-- [ ] `pyproject.toml` exposes the `partturn` command and development gates.
-- [ ] Typed records define parts, measures, plan configuration, pages, and plan.
-- [ ] Parser tests fail before implementation for valid and invalid MusicXML.
+- [x] `pyproject.toml` exposes the `partturn` command and development gates.
+- [x] Typed records define parts, measures, plan configuration, pages, and plan.
+- [x] Parser tests fail before implementation for valid and invalid MusicXML.
 
 **Verification:** `python -m pytest tests/test_parser.py -q`
 
@@ -16,10 +16,10 @@
 
 **Acceptance criteria:**
 
-- [ ] Namespace-aware `score-partwise` parsing selects the requested part.
-- [ ] Divisions, time signatures, tempo, polyphonic activity, pickups, and
+- [x] Namespace-aware `score-partwise` parsing selects the requested part.
+- [x] Divisions, time signatures, tempo, polyphonic activity, pickups, and
       existing breaks produce deterministic records.
-- [ ] Ambiguous part selection and invalid timing fail with actionable errors.
+- [x] Ambiguous part selection and invalid timing fail with actionable errors.
 
 **Verification:** `python -m pytest tests/test_parser.py -q`
 
