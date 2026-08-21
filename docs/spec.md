@@ -157,10 +157,10 @@ class PlanConfig:
       `new-page="yes"` markers; source bytes remain unchanged.
 - [x] Unsafe and invalid fixtures return documented non-zero exit codes.
 - [x] `python scripts/verify.py` passes from a clean checkout.
-- [ ] CI passes on Linux, Windows, and supported Python versions.
-- [ ] A wheel, source distribution, demo evidence bundle, annotated tag, and
+- [x] CI passes on Linux, Windows, and supported Python versions.
+- [x] A wheel, source distribution, demo evidence bundle, annotated tag, and
       public GitHub Release are published from the same commit.
-- [ ] Contributor history contains only the intended author and no hidden
+- [x] Contributor history contains only the intended author and no hidden
       co-author trailers.
 
 ## Sources

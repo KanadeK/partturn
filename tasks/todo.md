@@ -102,11 +102,11 @@
 
 **Acceptance criteria:**
 
-- [ ] Worktree is clean; intended author/committer is the only contributor; no
+- [x] Worktree is clean; intended author/committer is the only contributor; no
       `Co-authored-by` trailer exists.
-- [ ] Public GitHub repository, annotated `v0.1.0` tag, CI, and Release assets
+- [x] Public GitHub repository, annotated `v0.1.0` tag, CI, and Release assets
       all point to the verified commit.
-- [ ] Gmail notification is sent to the authenticated user's own mailbox only
+- [x] Gmail notification is sent to the authenticated user's own mailbox only
       after online release verification succeeds.
 
 **Verification:** GitHub URL, Actions run, Release asset list, and sent-email

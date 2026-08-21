@@ -53,7 +53,7 @@ optionally write a planned MusicXML copy. Each phase ends in a runnable state.
 - [x] Task 7: Finish README, architecture, repair guide, contribution/security
       docs, changelog, and generated demo evidence.
 - [x] Task 8: Add CI, tag-release automation, and isolated-wheel verification.
-- [ ] Task 9: Run final review, release gate, contributor audit, GitHub
+- [x] Task 9: Run final review, release gate, contributor audit, GitHub
       publication, online CI/asset checks, and Gmail notification.
 
 ## Risks and Mitigations
