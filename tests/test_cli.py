@@ -55,6 +55,7 @@ def test_rewrite_preserves_source_and_places_proposed_breaks(tmp_path: Path) -> 
     write_planned_musicxml(score, plan, output)
 
     assert EXAMPLE.read_bytes() == before
+    assert b"\r\n" not in output.read_bytes()
     rewritten = parse_musicxml(output, part_id="P1")
     flagged = [
         measure.index for measure in rewritten.selected_part.measures if measure.has_page_break

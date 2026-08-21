@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from io import BytesIO
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -51,5 +52,7 @@ def write_planned_musicxml(score: Score, plan: Plan, output_path: Path) -> Path:
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(tree, space="  ")
-    tree.write(destination, encoding="utf-8", xml_declaration=True)
+    serialized = BytesIO()
+    tree.write(serialized, encoding="utf-8", xml_declaration=True)
+    destination.write_bytes(serialized.getvalue())
     return destination
