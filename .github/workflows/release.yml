@@ -3,6 +3,12 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing annotated tag to release
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -11,23 +17,28 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.tag || github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - name: Require an annotated tag
-        run: test "$(git cat-file -t "$GITHUB_REF_NAME")" = tag
+        run: |
+          git fetch --force origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
       - name: Install development dependencies
         run: python -m pip install ".[dev]"
       - name: Run complete acceptance gate
         run: python scripts/verify.py
       - name: Bundle reproducible demo evidence
         run: >-
-          python -m zipfile -c "dist/partturn-demo-$GITHUB_REF_NAME.zip"
+          python -m zipfile -c "dist/partturn-demo-$RELEASE_TAG.zip"
           examples/wind-part.musicxml
           examples/demo/partturn-report.json
           examples/demo/partturn-report.html
@@ -36,11 +47,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          gh release create "$GITHUB_REF_NAME"
+          gh release create "$RELEASE_TAG"
           dist/*
           examples/demo/partturn-report.json
           examples/demo/partturn-report.html
           examples/demo/partturn-planned.musicxml
           --verify-tag
           --generate-notes
-          --title "PartTurn $GITHUB_REF_NAME"
+          --title "PartTurn $RELEASE_TAG"
