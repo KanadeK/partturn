@@ -29,9 +29,9 @@
 
 **Acceptance criteria:**
 
-- [ ] Tests prove rest windows across adjacent silent measures.
-- [ ] Tests distinguish odd booklet pages from every tablet page.
-- [ ] Tests prove deterministic tie-breaking and safety-first selection.
+- [x] Tests prove rest windows across adjacent silent measures.
+- [x] Tests distinguish odd booklet pages from every tablet page.
+- [x] Tests prove deterministic tie-breaking and safety-first selection.
 
 **Verification:** `python -m pytest tests/test_planner.py -q`
 
@@ -41,9 +41,9 @@
 
 **Acceptance criteria:**
 
-- [ ] Page lengths respect configured bounds, with a short final page allowed.
-- [ ] Required turns report window, threshold, deficit, and safe state.
-- [ ] Whole-part optimization minimizes the documented lexicographic objective.
+- [x] Page lengths respect configured bounds, with a short final page allowed.
+- [x] Required turns report window, threshold, deficit, and safe state.
+- [x] Whole-part optimization minimizes the documented lexicographic objective.
 
 **Verification:** `python -m pytest tests/test_planner.py -q`
 

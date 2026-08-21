@@ -29,13 +29,13 @@ optionally write a planned MusicXML copy. Each phase ends in a runnable state.
 
 ### Phase 2: Planning engine
 
-- [ ] Task 3: Add rest-window and booklet/tablet semantics tests.
-- [ ] Task 4: Implement deterministic dynamic-programming pagination.
+- [x] Task 3: Add rest-window and booklet/tablet semantics tests.
+- [x] Task 4: Implement deterministic dynamic-programming pagination.
 
 ### Checkpoint: Core feature
 
-- [ ] Focused planner tests pass.
-- [ ] Safe opportunities beat closer unsafe page sizes in a counterexample.
+- [x] Focused planner tests pass.
+- [x] Safe opportunities beat closer unsafe page sizes in a counterexample.
 
 ### Phase 3: User workflow
 
