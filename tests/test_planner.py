@@ -163,6 +163,11 @@ def test_plan_is_deterministic() -> None:
         ),
         (
             make_part(set()),
+            PlanConfig("booklet", 4, -1, 2.0),
+            "slack must not be negative",
+        ),
+        (
+            make_part(set()),
             PlanConfig("booklet", 4, 1, 0.0),
             "turn-seconds must be positive",
         ),

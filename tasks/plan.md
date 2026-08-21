@@ -39,14 +39,14 @@ optionally write a planned MusicXML copy. Each phase ends in a runnable state.
 
 ### Phase 3: User workflow
 
-- [ ] Task 5: Add report, rewrite, and CLI integration tests.
-- [ ] Task 6: Implement JSON/HTML output, safe copy rewrite, and exit codes.
+- [x] Task 5: Add report, rewrite, and CLI integration tests.
+- [x] Task 6: Implement JSON/HTML output, safe copy rewrite, and exit codes.
 
 ### Checkpoint: End to end
 
-- [ ] The committed example produces reports and a re-readable planned score.
-- [ ] The unsafe example produces evidence and exit code 1.
-- [ ] Invalid input produces exit code 2 without a false success report.
+- [x] The committed example produces reports and a re-readable planned score.
+- [x] The unsafe example produces evidence and exit code 1.
+- [x] Invalid input produces exit code 2 without a false success report.
 
 ### Phase 4: Ship
 

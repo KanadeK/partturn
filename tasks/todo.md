@@ -53,9 +53,9 @@
 
 **Acceptance criteria:**
 
-- [ ] Tests assert stable JSON keys and escaped standalone HTML.
-- [ ] Tests assert source preservation and valid single-part rewrite.
-- [ ] CLI tests assert exit codes 0, 1, and 2 on committed fixtures.
+- [x] Tests assert stable JSON keys and escaped standalone HTML.
+- [x] Tests assert source preservation and valid single-part rewrite.
+- [x] CLI tests assert exit codes 0, 1, and 2 on committed fixtures.
 
 **Verification:** `python -m pytest tests/test_cli.py -q`
 
@@ -65,9 +65,9 @@
 
 **Acceptance criteria:**
 
-- [ ] `partturn plan` writes JSON and HTML for safe and unsafe plans.
-- [ ] `--write-musicxml` writes only a new single-part file.
-- [ ] User-facing errors are concise, preserve the cause, and use exit code 2.
+- [x] `partturn plan` writes JSON and HTML for safe and unsafe plans.
+- [x] `--write-musicxml` writes only a new single-part file.
+- [x] User-facing errors are concise, preserve the cause, and use exit code 2.
 
 **Verification:** `python -m pytest tests/test_cli.py -q`
 

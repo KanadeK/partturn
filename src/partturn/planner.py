@@ -121,16 +121,18 @@ def plan_pages(part: Part, config: PlanConfig) -> Plan:
         )
 
     @cache
-    def solve(start: int, page_number: int) -> _Solution | None:
+    def solve(start: int, page_number: int) -> _Solution:
         remaining = measure_count - start
-        best: _Solution | None = None
+        candidates: list[_Solution] = []
 
         if remaining <= maximum:
             deviation = ((remaining - config.target_measures) / config.target_measures) ** 2
             final_page = page(page_number, start, measure_count, None)
-            best = _Solution(
-                pages=(final_page,),
-                objective=(0, 0.0, deviation, 1, ()),
+            candidates.append(
+                _Solution(
+                    pages=(final_page,),
+                    objective=(0, 0.0, deviation, 1, ()),
+                )
             )
 
         for length in range(minimum, maximum + 1):
@@ -138,8 +140,6 @@ def plan_pages(part: Part, config: PlanConfig) -> Plan:
             if end >= measure_count:
                 break
             suffix = solve(end, page_number + 1)
-            if suffix is None:
-                continue
 
             evidence = _turn_evidence(part, end, page_number, config)
             unsafe = int(evidence.required and not evidence.is_safe)
@@ -151,18 +151,16 @@ def plan_pages(part: Part, config: PlanConfig) -> Plan:
                 1 + suffix.objective[3],
                 (end, *suffix.objective[4]),
             )
-            candidate = _Solution(
-                pages=(page(page_number, start, end, evidence), *suffix.pages),
-                objective=objective,
+            candidates.append(
+                _Solution(
+                    pages=(page(page_number, start, end, evidence), *suffix.pages),
+                    objective=objective,
+                )
             )
-            if best is None or candidate.objective < best.objective:
-                best = candidate
 
-        return best
+        return min(candidates, key=lambda candidate: candidate.objective)
 
     solution = solve(0, 1)
-    if solution is None:
-        raise PlanError("no page layout satisfies target-measures and slack")
     return Plan(
         config=config,
         pages=solution.pages,
