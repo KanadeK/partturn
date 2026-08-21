@@ -77,10 +77,10 @@
 
 **Acceptance criteria:**
 
-- [ ] README has a 60-second proof, command table, limitations, and screenshots
+- [x] README has a 60-second proof, command table, limitations, and screenshots
       represented by committed standalone report assets.
-- [ ] Example input and generated evidence are reproducible.
-- [ ] Repair, architecture, contribution, security, and changelog docs exist.
+- [x] Example input and generated evidence are reproducible.
+- [x] Repair, architecture, contribution, security, and changelog docs exist.
 
 **Verification:** `python scripts/verify.py`
 
@@ -90,9 +90,9 @@
 
 **Acceptance criteria:**
 
-- [ ] CI runs lint, format, types, tests, coverage, and build on supported OSes.
-- [ ] The release workflow attaches wheel, sdist, and demo evidence to tags.
-- [ ] Local verification installs the built wheel in an isolated environment.
+- [x] CI runs lint, format, types, tests, coverage, and build on supported OSes.
+- [x] The release workflow attaches wheel, sdist, and demo evidence to tags.
+- [x] Local verification installs the built wheel in an isolated environment.
 
 **Verification:** `python scripts/verify.py`
 

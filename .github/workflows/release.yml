@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Require an annotated tag
+        run: test "$(git cat-file -t "$GITHUB_REF_NAME")" = tag
+      - name: Install development dependencies
+        run: python -m pip install ".[dev]"
+      - name: Run complete acceptance gate
+        run: python scripts/verify.py
+      - name: Bundle reproducible demo evidence
+        run: >-
+          python -m zipfile -c "dist/partturn-demo-$GITHUB_REF_NAME.zip"
+          examples/wind-part.musicxml
+          examples/demo/partturn-report.json
+          examples/demo/partturn-report.html
+          examples/demo/partturn-planned.musicxml
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          dist/*
+          examples/demo/partturn-report.json
+          examples/demo/partturn-report.html
+          examples/demo/partturn-planned.musicxml
+          --verify-tag
+          --generate-notes
+          --title "PartTurn $GITHUB_REF_NAME"

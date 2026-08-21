@@ -147,16 +147,16 @@ class PlanConfig:
 
 ## Success Criteria
 
-- [ ] A real MusicXML part produces measured durations and sounding/rest states.
-- [ ] Existing page breaks are audited with required/not-required and safe/unsafe
+- [x] A real MusicXML part produces measured durations and sounding/rest states.
+- [x] Existing page breaks are audited with required/not-required and safe/unsafe
       evidence.
-- [ ] The optimizer deterministically selects a feasible page sequence and
+- [x] The optimizer deterministically selects a feasible page sequence and
       prioritizes safe required turns over page-size aesthetics.
-- [ ] JSON and standalone HTML reports contain the same plan and summary.
-- [ ] Single-part input can be written to a new MusicXML file with proposed
+- [x] JSON and standalone HTML reports contain the same plan and summary.
+- [x] Single-part input can be written to a new MusicXML file with proposed
       `new-page="yes"` markers; source bytes remain unchanged.
-- [ ] Unsafe and invalid fixtures return documented non-zero exit codes.
-- [ ] `python scripts/verify.py` passes from a clean checkout.
+- [x] Unsafe and invalid fixtures return documented non-zero exit codes.
+- [x] `python scripts/verify.py` passes from a clean checkout.
 - [ ] CI passes on Linux, Windows, and supported Python versions.
 - [ ] A wheel, source distribution, demo evidence bundle, annotated tag, and
       public GitHub Release are published from the same commit.

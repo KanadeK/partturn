@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PartTurn report — Flute &amp; Piccolo</title>
+  <style>
+    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+    body { max-width: 72rem; margin: 0 auto; padding: 2rem; line-height: 1.5; }
+    h1 { margin-bottom: .25rem; } .status { font-weight: 750; letter-spacing: .04em; }
+    .facts { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 1.5rem 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .65rem; border-bottom: 1px solid #8886; text-align: left; }
+    th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    code { padding: .1rem .3rem; background: #8882; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="status">SAFE</p>
+    <h1>Flute &amp; Piccolo</h1>
+    <p>Part <code>P1</code>, planned by PartTurn 0.1.0.</p>
+    <div class="facts">
+      <span><strong>4</strong> pages</span>
+      <span><strong>2</strong> required turns</span>
+      <span><strong>0</strong> Unsafe required turns</span>
+      <span>booklet · target 4
+        ± 1</span>
+    </div>
+    <table>
+      <thead><tr>
+        <th>Page</th><th>Measures</th><th>Count</th>
+        <th>Window / need</th><th>Status</th>
+      </tr></thead>
+      <tbody><tr><td>1</td><td>1&ndash;4</td><td>4</td><td>4.00s / 2.00s</td><td>Safe</td></tr><tr><td>2</td><td>5&ndash;8</td><td>4</td><td>0.00s / 2.00s</td><td>Not required</td></tr><tr><td>3</td><td>9&ndash;12</td><td>4</td><td>2.00s / 2.00s</td><td>Safe</td></tr><tr><td>4</td><td>13&ndash;16</td><td>4</td><td>Final page</td><td>No turn</td></tr></tbody>
+    </table>
+    <h2>Model limits</h2>
+    <ul><li>Page capacity uses measure counts, not engraving width.</li><li>Mid-measure tempo offsets and repeat expansion are not modeled.</li><li>Results are evidence for review, not a playability guarantee.</li></ul>
+  </main>
+</body>
+</html>

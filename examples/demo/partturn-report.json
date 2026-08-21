@@ -1,0 +1,252 @@
+{
+  "config": {
+    "mode": "booklet",
+    "slack": 1,
+    "target_measures": 4,
+    "turn_seconds": 2.0
+  },
+  "existing_breaks": [
+    {
+      "after_measure_index": 5,
+      "after_measure_number": "5",
+      "deficit_seconds": 0.0,
+      "is_safe": true,
+      "required": true,
+      "threshold_seconds": 2.0,
+      "window_seconds": 4.0
+    }
+  ],
+  "input": {
+    "file": "wind-part.musicxml",
+    "part_count": 1,
+    "source_preserved": true
+  },
+  "measures": [
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 1,
+      "is_silent": false,
+      "number": "1",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 2,
+      "is_silent": false,
+      "number": "2",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 3,
+      "is_silent": false,
+      "number": "3",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 0,
+      "has_page_break": false,
+      "index": 4,
+      "is_silent": true,
+      "number": "4",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 0,
+      "has_page_break": false,
+      "index": 5,
+      "is_silent": true,
+      "number": "5",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": true,
+      "index": 6,
+      "is_silent": false,
+      "number": "6",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 7,
+      "is_silent": false,
+      "number": "7",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 8,
+      "is_silent": false,
+      "number": "8",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 9,
+      "is_silent": false,
+      "number": "9",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 10,
+      "is_silent": false,
+      "number": "10",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 11,
+      "is_silent": false,
+      "number": "11",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 0,
+      "has_page_break": false,
+      "index": 12,
+      "is_silent": true,
+      "number": "12",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 13,
+      "is_silent": false,
+      "number": "13",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 14,
+      "is_silent": false,
+      "number": "14",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 15,
+      "is_silent": false,
+      "number": "15",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    },
+    {
+      "event_count": 1,
+      "has_page_break": false,
+      "index": 16,
+      "is_silent": false,
+      "number": "16",
+      "seconds": 2.0,
+      "tempo_bpm": 120.0
+    }
+  ],
+  "pages": [
+    {
+      "end_measure_index": 4,
+      "end_measure_number": "4",
+      "measure_count": 4,
+      "number": 1,
+      "start_measure_index": 1,
+      "start_measure_number": "1",
+      "turn": {
+        "after_measure_index": 4,
+        "after_measure_number": "4",
+        "deficit_seconds": 0.0,
+        "is_safe": true,
+        "required": true,
+        "threshold_seconds": 2.0,
+        "window_seconds": 4.0
+      }
+    },
+    {
+      "end_measure_index": 8,
+      "end_measure_number": "8",
+      "measure_count": 4,
+      "number": 2,
+      "start_measure_index": 5,
+      "start_measure_number": "5",
+      "turn": {
+        "after_measure_index": 8,
+        "after_measure_number": "8",
+        "deficit_seconds": 0.0,
+        "is_safe": true,
+        "required": false,
+        "threshold_seconds": 2.0,
+        "window_seconds": 0.0
+      }
+    },
+    {
+      "end_measure_index": 12,
+      "end_measure_number": "12",
+      "measure_count": 4,
+      "number": 3,
+      "start_measure_index": 9,
+      "start_measure_number": "9",
+      "turn": {
+        "after_measure_index": 12,
+        "after_measure_number": "12",
+        "deficit_seconds": 0.0,
+        "is_safe": true,
+        "required": true,
+        "threshold_seconds": 2.0,
+        "window_seconds": 2.0
+      }
+    },
+    {
+      "end_measure_index": 16,
+      "end_measure_number": "16",
+      "measure_count": 4,
+      "number": 4,
+      "start_measure_index": 13,
+      "start_measure_number": "13",
+      "turn": null
+    }
+  ],
+  "part": {
+    "id": "P1",
+    "name": "Flute & Piccolo"
+  },
+  "schema_version": 1,
+  "summary": {
+    "is_safe": true,
+    "limitations": [
+      "Page capacity uses measure counts, not engraving width.",
+      "Mid-measure tempo offsets and repeat expansion are not modeled.",
+      "Results are evidence for review, not a playability guarantee."
+    ],
+    "page_count": 4,
+    "required_turns": 2,
+    "unsafe_required_turns": 0
+  },
+  "tool": {
+    "name": "PartTurn",
+    "version": "0.1.0"
+  }
+}
