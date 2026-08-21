@@ -103,10 +103,23 @@ def test_requires_part_id_when_score_contains_multiple_parts(tmp_path: Path) -> 
     [
         ("<not-musicxml/>", "score-partwise"),
         (
+            """<!DOCTYPE score-partwise [<!ENTITY title "PartTurn">]>
+            <score-partwise><work><work-title>&title;</work-title></work>
+            <part-list/><part id="P1"><measure number="1"/></part>
+            </score-partwise>""",
+            "DOCTYPE",
+        ),
+        (
             """<score-partwise><part-list/><part id="P1"><measure number="1">
             <attributes><divisions>0</divisions></attributes>
             </measure></part></score-partwise>""",
             "divisions must be positive",
+        ),
+        (
+            """<score-partwise><part-list/><part id="P1"><measure number="1">
+            <direction><sound tempo="NaN"/></direction>
+            </measure></part></score-partwise>""",
+            "tempo must be finite",
         ),
     ],
 )

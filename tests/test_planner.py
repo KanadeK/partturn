@@ -171,6 +171,11 @@ def test_plan_is_deterministic() -> None:
             PlanConfig("booklet", 4, 1, 0.0),
             "turn-seconds must be positive",
         ),
+        (
+            make_part(set()),
+            PlanConfig("booklet", 4, 1, float("nan")),
+            "turn-seconds must be finite",
+        ),
     ],
 )
 def test_rejects_invalid_plan_inputs(part: Part, config: PlanConfig, message: str) -> None:

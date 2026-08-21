@@ -9,7 +9,7 @@ from partturn.cli import main
 from partturn.models import Plan, PlanConfig, Score
 from partturn.parser import parse_musicxml
 from partturn.planner import plan_pages
-from partturn.reporter import report_data, write_reports
+from partturn.reporter import ReportError, report_data, write_reports
 from partturn.rewrite import RewriteError, write_planned_musicxml
 
 EXAMPLE = Path("examples/wind-part.musicxml")
@@ -39,6 +39,8 @@ def test_report_has_stable_schema_and_escaped_html(tmp_path: Path) -> None:
         "summary",
     }
     assert json.loads(json_path.read_text(encoding="utf-8")) == data
+    assert b"\r\n" not in json_path.read_bytes()
+    assert b"\r\n" not in html_path.read_bytes()
     html = html_path.read_text(encoding="utf-8")
     assert "Flute &amp; Piccolo" in html
     assert "Flute & Piccolo" not in html
@@ -80,6 +82,26 @@ def test_rewrite_refuses_multi_part_input(tmp_path: Path) -> None:
 
     with pytest.raises(RewriteError, match="single-part"):
         write_planned_musicxml(score, plan, tmp_path / "planned.musicxml")
+
+
+def test_rewrite_refuses_to_target_the_source_file(tmp_path: Path) -> None:
+    source = tmp_path / "partturn-planned.musicxml"
+    source.write_bytes(EXAMPLE.read_bytes())
+    score = parse_musicxml(source, part_id="P1")
+    plan = plan_pages(score.selected_part, PlanConfig("booklet", 4, 1, 2.0))
+
+    with pytest.raises(RewriteError, match="must differ from the input"):
+        write_planned_musicxml(score, plan, source)
+
+
+def test_reports_refuse_to_target_the_source_file(tmp_path: Path) -> None:
+    source = tmp_path / "partturn-report.json"
+    source.write_bytes(EXAMPLE.read_bytes())
+    score = parse_musicxml(source, part_id="P1")
+    plan = plan_pages(score.selected_part, PlanConfig("booklet", 4, 1, 2.0))
+
+    with pytest.raises(ReportError, match="must differ from the input"):
+        write_reports(score, plan, tmp_path)
 
 
 def test_cli_safe_run_writes_all_outputs(tmp_path: Path) -> None:

@@ -42,6 +42,8 @@ def _decimal(text: str, context: str, *, allow_zero: bool = False) -> Decimal:
         value = Decimal(text)
     except InvalidOperation as error:
         raise MusicXMLInputError(f"{context} must be numeric, got {text!r}") from error
+    if not value.is_finite():
+        raise MusicXMLInputError(f"{context} must be finite, got {text!r}")
     if value < 0 or (value == 0 and not allow_zero):
         qualifier = "non-negative" if allow_zero else "positive"
         raise MusicXMLInputError(f"{context} must be {qualifier}, got {text!r}")
@@ -178,22 +180,22 @@ def parse_musicxml(path: Path, part_id: str | None = None) -> Score:
 
     input_path = Path(path)
     try:
-        size = input_path.stat().st_size
+        with input_path.open("rb") as source:
+            xml = source.read(MAX_INPUT_BYTES + 1)
     except FileNotFoundError as error:
         raise MusicXMLInputError(f"input file not found: {input_path}") from error
     except OSError as error:
         raise MusicXMLInputError(f"cannot read input file {input_path}: {error}") from error
-    if size > MAX_INPUT_BYTES:
+    if len(xml) > MAX_INPUT_BYTES:
         raise MusicXMLInputError(f"input exceeds the {MAX_INPUT_BYTES // (1024 * 1024)} MiB limit")
+    declaration_probe = xml.replace(b"\x00", b"") if b"\x00" in xml else xml
+    if b"<!DOCTYPE" in declaration_probe:
+        raise MusicXMLInputError("DOCTYPE declarations are not supported")
 
     try:
-        tree = ET.parse(input_path)
+        root = ET.fromstring(xml)
     except ET.ParseError as error:
         raise MusicXMLInputError(f"invalid XML: {error}") from error
-    except OSError as error:
-        raise MusicXMLInputError(f"cannot read input file {input_path}: {error}") from error
-
-    root = tree.getroot()
     if _local_name(root.tag) != "score-partwise":
         raise MusicXMLInputError("input must be a MusicXML score-partwise document")
 

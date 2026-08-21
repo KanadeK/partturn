@@ -18,6 +18,9 @@ def _local_name(tag: str) -> str:
 
 def write_planned_musicxml(score: Score, plan: Plan, output_path: Path) -> Path:
     """Write proposed page breaks without changing the input score."""
+    destination = Path(output_path)
+    if destination.resolve() == score.path.resolve():
+        raise RewriteError("MusicXML output path must differ from the input path")
     if score.part_count != 1:
         raise RewriteError("MusicXML rewrite requires a single-part input")
 
@@ -46,7 +49,6 @@ def write_planned_musicxml(score: Score, plan: Plan, output_path: Path) -> Path:
             next_measure.insert(0, print_element)
         print_element.set("new-page", "yes")
 
-    destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(tree, space="  ")
     tree.write(destination, encoding="utf-8", xml_declaration=True)

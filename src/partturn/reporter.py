@@ -10,6 +10,10 @@ from partturn import __version__
 from partturn.models import Plan, Score, TurnEvidence
 
 
+class ReportError(ValueError):
+    """Raised when reports cannot be written without touching the source."""
+
+
 def _turn_data(turn: TurnEvidence) -> dict[str, object]:
     return {
         "after_measure_index": turn.after_measure_index,
@@ -170,13 +174,16 @@ def _html_report(data: dict[str, object]) -> str:
 def write_reports(score: Score, plan: Plan, output_dir: Path) -> tuple[Path, Path]:
     """Write deterministic report files and return their paths."""
     destination = Path(output_dir)
-    destination.mkdir(parents=True, exist_ok=True)
-    data = report_data(score, plan)
     json_path = destination / "partturn-report.json"
     html_path = destination / "partturn-report.html"
-    json_path.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+    source_path = score.path.resolve()
+    if source_path in (json_path.resolve(), html_path.resolve()):
+        raise ReportError("report output paths must differ from the input path")
+
+    destination.mkdir(parents=True, exist_ok=True)
+    data = report_data(score, plan)
+    json_path.write_bytes(
+        (json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
     )
-    html_path.write_text(_html_report(data), encoding="utf-8")
+    html_path.write_bytes(_html_report(data).encode("utf-8"))
     return json_path, html_path

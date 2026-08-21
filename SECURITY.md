@@ -17,8 +17,9 @@ and whether the input can cross the 20 MiB boundary.
 PartTurn is an offline local CLI. The runtime has no network dependency,
 telemetry, subprocess execution, template evaluation, or plug-in loading. It
 accepts untrusted MusicXML at the filesystem boundary, limits files to 20 MiB,
-uses the standard-library XML parser, and writes only to the requested output
-directory. The source score is never an implicit write target.
+rejects DTD declarations before using the standard-library XML parser, and
+writes only to the requested output directory. The source score cannot be the
+MusicXML output target.
 
 PartTurn does not claim that XML parsing is a sandbox. Run untrusted files with
 the same account and filesystem permissions you would use for any local

@@ -10,7 +10,7 @@ from pathlib import Path
 from partturn.models import PlanConfig
 from partturn.parser import MusicXMLInputError, parse_musicxml
 from partturn.planner import PlanError, plan_pages
-from partturn.reporter import write_reports
+from partturn.reporter import ReportError, write_reports
 from partturn.rewrite import RewriteError, write_planned_musicxml
 
 
@@ -55,7 +55,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 plan,
                 args.output_dir / "partturn-planned.musicxml",
             )
-    except (MusicXMLInputError, PlanError, RewriteError, OSError) as error:
+    except (MusicXMLInputError, PlanError, ReportError, RewriteError, OSError) as error:
         print(f"partturn: {error}", file=sys.stderr)
         return 2
 

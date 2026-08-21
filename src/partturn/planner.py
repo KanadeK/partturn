@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import cache
+from math import isfinite
 
 from partturn.models import (
     Measure,
@@ -91,6 +92,8 @@ def _validate(part: Part, config: PlanConfig) -> None:
         raise PlanError("slack must not be negative")
     if config.slack >= config.target_measures:
         raise PlanError("slack must be smaller than target-measures")
+    if not isfinite(config.turn_seconds):
+        raise PlanError("turn-seconds must be finite")
     if config.turn_seconds <= 0:
         raise PlanError("turn-seconds must be positive")
     if config.mode not in ("booklet", "tablet"):

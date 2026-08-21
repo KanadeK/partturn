@@ -117,8 +117,9 @@ part first.
   repeats or model mid-measure tempo offsets.
 - A rest window is evidence, not a professional playability guarantee. Binding,
   instrument, paper, and performer technique still matter.
-- Uncompressed `score-partwise` MusicXML up to 20 MiB is accepted. Compressed
-  MXL and `score-timewise` are not accepted in this release.
+- Uncompressed `score-partwise` MusicXML up to 20 MiB is accepted. DTD
+  declarations, compressed MXL, and `score-timewise` are not accepted in this
+  release.
 
 ## Development and acceptance
 
