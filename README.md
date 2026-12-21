@@ -5,7 +5,7 @@
 [![CI](https://github.com/KanadeK/partturn/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/partturn/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/partturn)](https://github.com/KanadeK/partturn/releases/latest)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)](https://www.python.org/)
-[![MIT license](https://img.shields.io/badge/license-MIT-0b7285)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 PartTurn is an offline, dependency-free CLI that reads an instrumental part
 from MusicXML, measures real note-free time around page boundaries, and plans a
@@ -145,4 +145,4 @@ and [ADR-001](docs/decisions/0001-standalone-musicxml-planner.md).
 
 Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
-PartTurn is released under the [MIT License](LICENSE).
+PartTurn is released under the [MITNC-1.0](LICENSE).
